@@ -1,0 +1,82 @@
+<!-- This file contains header/nav, main search section, footer. -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- ensures proper scaling on mobile-->
+  <title>MindRaaga.com</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Grid area - header -->
+  <header class="site-header">
+    <div class="brand">MindRaaga.com</div>
+    <nav class="site-nav" aria-label="Primary">
+      
+      <ul class="nav-list"> 
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Music</a></li>
+        <li><a href="#">AI Projects</a></li>
+        <li><a href="#" class="cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Grid area - main -->
+  <main class="site-main">
+    <section class="search-card">
+      <h1>Welcome to MindRaaga</h1>
+      <p>Your one-stop solution for all music-related queries.</p>
+      <form id="search-form">
+        <div class="search-row">
+          <input type="text" id="search-input" placeholder="Search ideas, projects, or songs..." />
+          <button type="submit">Search</button>
+        </div>
+
+        <div class="advanced-options">
+          <div class="search-row">
+            <label for="category">Category:</label>
+            <select id="category" name="category">
+              <option value="">All</option>
+              <option value="music">Music</option>
+              <option value="AI">AI</option>
+              <option value="blog">Blog</option>
+            </select>
+          </div>
+
+          <div class="search-row">
+            <label for="date-range">Date:</label>
+            <select id="date-range" name="date_range">
+              <option value="">Any time</option>
+              <option value="day">Past 24h</option>
+              <option value="week">Past week</option>
+              <option value="month">Past month</option>
+            </select>
+          </div>
+
+          <div class="search-row">
+            <label>
+              <input type="checkbox" id="exact-match" name="exact_match" value="1" />
+              Exact match
+            </label>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section">
+      <div id="results-container"></div>
+    </section>
+  </main>
+
+  <!--Grid area - footer -->
+  <footer class="site-footer">
+    <small> <span id="year"></span> MindRaaga.com</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
